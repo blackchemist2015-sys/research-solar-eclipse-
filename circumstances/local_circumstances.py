@@ -23,16 +23,14 @@ C_KM_S = 299792.458
 R_EARTH = 6378.137
 R_SUN = 959.63 / 206264.806 * 149597870.7
 K_PARTIAL, K_TOTAL = 0.2725076, 0.272281
-T0 = Time("2027-08-02 08:00:00", scale="utc")
+T0 = Time("2027-08-02 07:00:00", scale="utc")
 
+# Confirmed: Bahariya, Luxor. Tentative: Sfax, Jeddah (city coordinates, not surveyed).
 SITES = {
-    "Siwa": (29.203, 25.519),
+    "Sfax (tentative)": (34.740, 10.760),
     "Bahariya": (28.350, 28.870),
-    "Asyut": (27.180, 31.180),
-    "Sohag": (26.557, 31.695),
-    "Qena": (26.164, 32.727),
     "Luxor": (25.687, 32.640),
-    "Marsa Alam": (25.068, 34.879),
+    "Jeddah (tentative)": (21.540, 39.170),
 }
 
 
@@ -67,7 +65,7 @@ def crossings(x, y):
 
 def circumstances(lat, lon, height=100.0):
     loc = EarthLocation.from_geodetic(lon * u.deg, lat * u.deg, height * u.m)
-    s = np.arange(0, 4 * 3600, 5.0)
+    s = np.arange(0, 5 * 3600, 5.0)
     sep, r_sun, d_moon = geometry(loc, s)
     partial = crossings(s, sep - r_sun - np.arcsin(K_PARTIAL * R_EARTH / d_moon))
     fine = np.arange(s[sep.argmin()] - 300, s[sep.argmin()] + 300, 1.0)
